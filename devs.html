@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía de Estándares — Bupa Technology</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* ── Bupa Brand Palette ── */
+    --bupa-blue:       #0079C8;
+    --bupa-blue-dark:  #005F9E;
+    --bupa-blue-deep:  #003F6B;
+    --bupa-blue-light: #E5F3FB;
+    --bupa-blue-mid:   #B3D9F2;
+    --bupa-teal:       #00A3A1;
+    --bupa-teal-light: #E0F5F5;
+    --bupa-warm:       #F7941D;
+    --bupa-warm-light: #FEF3E2;
+    --bupa-red:        #D32F2F;
+    --bupa-red-light:  #FDECEA;
+    --bupa-green:      #2E7D32;
+    --bupa-green-light:#E8F5E9;
+    /* ── Neutrals ── */
+    --white:   #FFFFFF;
+    --gray-50: #F8F9FA;
+    --gray-100:#F1F3F5;
+    --gray-200:#E9ECEF;
+    --gray-300:#DEE2E6;
+    --gray-400:#CED4DA;
+    --gray-500:#ADB5BD;
+    --gray-600:#6C757D;
+    --gray-700:#495057;
+    --gray-800:#343A40;
+    --gray-900:#212529;
+    /* ── Code theme ── */
+    --code-bg:   #0F1923;
+    --code-bg2:  #162030;
+    --code-bg3:  #1D2D40;
+    --code-bdr:  #243450;
+    /* ── Typography ── */
+    --sans: 'Source Sans 3', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+    --radius: 6px;
+    --radius-lg: 10px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--gray-50);
+    color: var(--gray-900);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--bupa-blue);
+    display: flex; align-items: center;
+    padding: 0 2rem;
+    height: 58px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px;
+    margin-right: 2.5rem; flex-shrink: 0;
+  }
+  .nav-logo-mark {
+    width: 36px; height: 36px;
+    background: var(--white);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .nav-logo-mark svg { width: 26px; height: 26px; }
+  .nav-logo-text {
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--white);
+    letter-spacing: 0.01em;
+  }
+  .nav-logo-text span {
+    font-weight: 300;
+    opacity: 0.75;
+    margin-left: 4px;
+    font-size: 13px;
+  }
+  .nav-divider { width: 1px; height: 28px; background: rgba(255,255,255,0.25); margin-right: 2rem; }
+  .nav-tabs { display: flex; gap: 0; flex: 1; overflow-x: auto; }
+  .nav-tab {
+    padding: 0 1rem;
+    height: 58px;
+    display: flex; align-items: center; gap: 6px;
+    font-size: 13px; font-weight: 400;
+    color: rgba(255,255,255,0.75);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+    transition: color 0.2s, border-color 0.2s;
+    text-decoration: none;
+  }
+  .nav-tab:hover { color: var(--white); }
+  .nav-tab.active { color: var(--white); border-bottom-color: var(--white); font-weight: 600; }
+  .nav-badge {
+    font-family: var(--mono);
+    font-size: 9px;
+    background: rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.7);
+    padding: 1px 6px;
+    border-radius: 3px;
+    letter-spacing: 0.04em;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--white);
+    border-bottom: 1px solid var(--gray-200);
+  }
+  .hero-inner {
+    max-width: 1160px; margin: 0 auto;
+    padding: 3rem 2rem 2.5rem;
+    display: grid; grid-template-columns: 1fr auto;
+    gap: 2rem; align-items: center;
+  }
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 11px; letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--bupa-blue);
+    margin-bottom: 0.75rem;
+  }
+  h1 {
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: 700; line-height: 1.15;
+    color: var(--bupa-blue-deep);
+    margin-bottom: 0.75rem;
+  }
+  .hero-sub {
+    font-size: 15px; color: var(--gray-600);
+    max-width: 580px; line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+  .stack-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill {
+    font-family: var(--mono); font-size: 11px;
+    padding: 3px 10px; border-radius: 20px; border: 1px solid;
+  }
+  .pill-blue  { color: var(--bupa-blue-dark); border-color: var(--bupa-blue-mid); background: var(--bupa-blue-light); }
+  .pill-teal  { color: var(--bupa-teal); border-color: rgba(0,163,161,0.3); background: var(--bupa-teal-light); }
+  .pill-warm  { color: #B36A00; border-color: rgba(247,148,29,0.3); background: var(--bupa-warm-light); }
+  .hero-stats {
+    display: flex; flex-direction: column; gap: 12px;
+    flex-shrink: 0;
+  }
+  .stat-card {
+    background: var(--bupa-blue-light);
+    border: 1px solid var(--bupa-blue-mid);
+    border-radius: var(--radius-lg);
+    padding: 0.875rem 1.25rem;
+    text-align: center; min-width: 130px;
+  }
+  .stat-num { font-size: 1.75rem; font-weight: 700; color: var(--bupa-blue); line-height: 1; }
+  .stat-label { font-size: 11px; color: var(--bupa-blue-dark); margin-top: 3px; }
+
+  /* ── LAYOUT ── */
+  .layout {
+    display: grid;
+    grid-template-columns: 224px 1fr;
+    max-width: 1160px; margin: 0 auto;
+    padding: 0 2rem 4rem;
+  }
+  .sidebar {
+    padding-top: 1.5rem;
+    position: sticky; top: 58px;
+    height: calc(100vh - 58px);
+    overflow-y: auto;
+    padding-right: 1.25rem;
+    border-right: 1px solid var(--gray-200);
+  }
+  .sidebar::-webkit-scrollbar { width: 4px; }
+  .sidebar::-webkit-scrollbar-thumb { background: var(--gray-300); border-radius: 2px; }
+  .sidebar-section-title {
+    font-family: var(--mono); font-size: 9.5px;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--gray-500); margin: 1.5rem 0 0.4rem;
+    padding-left: 0.75rem;
+  }
+  .sidebar-link {
+    display: flex; align-items: center; gap: 8px;
+    padding: 5px 10px; font-size: 13px;
+    color: var(--gray-600); text-decoration: none;
+    border-radius: var(--radius);
+    transition: background 0.15s, color 0.15s;
+    border: none; background: none; width: 100%; text-align: left; cursor: pointer;
+  }
+  .sidebar-link:hover { background: var(--bupa-blue-light); color: var(--bupa-blue-dark); }
+  .sidebar-link.active { background: var(--bupa-blue-light); color: var(--bupa-blue); font-weight: 600; }
+  .sdot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+  .sdot-blue  { background: var(--bupa-blue); }
+  .sdot-teal  { background: var(--bupa-teal); }
+  .sdot-warm  { background: var(--bupa-warm); }
+  .sdot-red   { background: var(--bupa-red); }
+
+  /* ── CONTENT ── */
+  .content { padding: 2rem 0 2rem 2.5rem; }
+
+  /* ── SECTION HEADER ── */
+  .section { margin-bottom: 3rem; }
+  .section-header {
+    display: flex; align-items: flex-start; gap: 1rem;
+    margin-bottom: 1.5rem; padding-bottom: 1rem;
+    border-bottom: 2px solid var(--bupa-blue);
+  }
+  .section-icon {
+    width: 40px; height: 40px; border-radius: 8px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 18px;
+  }
+  .icon-blue  { background: var(--bupa-blue); color: var(--white); }
+  .icon-teal  { background: var(--bupa-teal); color: var(--white); }
+  .icon-warm  { background: var(--bupa-warm); color: var(--white); }
+  .icon-red   { background: var(--bupa-red);  color: var(--white); }
+  h2 { font-size: 1.3rem; font-weight: 700; color: var(--bupa-blue-deep); margin-bottom: 0.25rem; }
+  .section-desc { font-size: 13px; color: var(--gray-600); }
+
+  /* ── SUBSECTION ── */
+  h3.sub {
+    font-family: var(--mono); font-size: 10px; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--bupa-blue); margin: 0 0 1rem;
+    padding: 4px 0; border-bottom: 1px solid var(--bupa-blue-mid);
+  }
+
+  /* ── DIRECTIVES ── */
+  .directives-grid {
+    display: flex; flex-direction: column; gap: 0;
+    border: 1px solid var(--gray-200); border-radius: var(--radius-lg);
+    overflow: hidden; margin-bottom: 1.5rem;
+  }
+  .directive {
+    background: var(--white); padding: 0.875rem 1.1rem;
+    display: grid; grid-template-columns: 96px 1fr;
+    gap: 0.75rem; align-items: start;
+    border-bottom: 1px solid var(--gray-100);
+    transition: background 0.12s;
+  }
+  .directive:last-child { border-bottom: none; }
+  .directive:hover { background: var(--gray-50); }
+  .dir-id {
+    font-family: var(--mono); font-size: 10.5px; font-weight: 500;
+    padding: 3px 7px; border-radius: 4px; display: inline-block;
+    letter-spacing: 0.03em; white-space: nowrap; margin-top: 2px;
+  }
+  .dir-blue { color: var(--bupa-blue-dark); background: var(--bupa-blue-light); border: 1px solid var(--bupa-blue-mid); }
+  .dir-teal { color: #006B6A; background: var(--bupa-teal-light); border: 1px solid rgba(0,163,161,0.25); }
+  .dir-warm { color: #7A4900; background: var(--bupa-warm-light); border: 1px solid rgba(247,148,29,0.3); }
+  .dir-title { font-size: 13.5px; font-weight: 600; color: var(--gray-800); line-height: 1.4; margin-bottom: 2px; }
+  .dir-body  { font-size: 12.5px; color: var(--gray-600); line-height: 1.6; }
+
+  /* ── CODE BLOCKS ── */
+  .example-block {
+    background: var(--code-bg);
+    border: 1px solid var(--code-bdr);
+    border-radius: var(--radius-lg);
+    margin-bottom: 1.5rem; overflow: hidden;
+  }
+  .example-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0.55rem 1rem;
+    background: var(--code-bg3);
+    border-bottom: 1px solid var(--code-bdr);
+  }
+  .example-label {
+    font-family: var(--mono); font-size: 10.5px;
+    color: #7EC8A0; letter-spacing: 0.04em;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .example-label::before { content: ''; display: block; width: 6px; height: 6px; border-radius: 50%; background: #3FB576; }
+  .example-label.bad { color: #F0948A; }
+  .example-label.bad::before { background: var(--bupa-red); }
+  .example-lang { font-family: var(--mono); font-size: 10px; color: #5A7A9A; }
+  pre {
+    padding: 1rem 1.25rem; overflow-x: auto;
+    font-family: var(--mono); font-size: 12px; line-height: 1.75;
+    color: #C9D1D9;
+  }
+  .kw  { color: #FF7B72; }
+  .str { color: #A5D6FF; }
+  .cm  { color: #4A6478; font-style: italic; }
+  .cls { color: #79C0FF; }
+  .fn  { color: #D2A8FF; }
+  .attr{ color: #FFA657; }
+  .val { color: #A5D6FF; }
+  .num { color: #79C0FF; }
+  .tx  { color: #C9D1D9; }
+  .op  { color: #FF7B72; }
+  .dec { color: #7EE7AC; }
+
+  /* ── CALLOUTS ── */
+  .callout {
+    border-radius: var(--radius); padding: 0.8rem 1rem;
+    margin-bottom: 1rem; display: flex; gap: 0.75rem; align-items: flex-start;
+    font-size: 13px; line-height: 1.6;
+  }
+  .callout-icon { font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+  .callout-info    { background: var(--bupa-blue-light);  border-left: 3px solid var(--bupa-blue);  color: var(--bupa-blue-dark); }
+  .callout-warn    { background: var(--bupa-warm-light);  border-left: 3px solid var(--bupa-warm);  color: #7A4900; }
+  .callout-danger  { background: var(--bupa-red-light);   border-left: 3px solid var(--bupa-red);   color: #8B0000; }
+  .callout-success { background: var(--bupa-green-light); border-left: 3px solid var(--bupa-green); color: var(--bupa-green); }
+
+  /* ── TABLES ── */
+  .req-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 1.5rem; border: 1px solid var(--gray-200); border-radius: var(--radius-lg); overflow: hidden; }
+  .req-table th { font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--white); padding: 0.6rem 1rem; text-align: left; background: var(--bupa-blue); }
+  .req-table td { padding: 0.65rem 1rem; border-bottom: 1px solid var(--gray-100); vertical-align: top; color: var(--gray-700); }
+  .req-table tr:last-child td { border-bottom: none; }
+  .req-table tr:hover td { background: var(--bupa-blue-light); }
+  .req-table td:first-child { font-family: var(--mono); font-size: 11px; color: var(--bupa-blue-dark); white-space: nowrap; font-weight: 500; }
+  .badge { display: inline-block; font-family: var(--mono); font-size: 10px; padding: 2px 7px; border-radius: 3px; font-weight: 500; }
+  .badge-must   { background: var(--bupa-red-light);  color: var(--bupa-red);  border: 1px solid rgba(211,47,47,0.25); }
+  .badge-should { background: var(--bupa-warm-light); color: #7A4900; border: 1px solid rgba(247,148,29,0.3); }
+
+  /* ── CHECKLIST ── */
+  .checklist { list-style: none; margin-bottom: 1.5rem; }
+  .checklist li {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 7px 0; font-size: 13.5px; color: var(--gray-700);
+    border-bottom: 1px solid var(--gray-100);
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .chk { width: 18px; height: 18px; border-radius: 3px; border: 2px solid var(--gray-300); flex-shrink: 0; margin-top: 2px; }
+  .chk-critical { border-color: var(--bupa-red); background: var(--bupa-red-light); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--bupa-blue-deep);
+    color: rgba(255,255,255,0.6);
+    padding: 1.5rem 2rem;
+    text-align: center;
+    font-size: 12px;
+  }
+  footer strong { color: var(--white); }
+
+  @media (max-width: 768px) {
+    .layout { grid-template-columns: 1fr; padding: 0 1rem 3rem; }
+    .sidebar { display: none; }
+    .content { padding: 1.5rem 0; }
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-stats { flex-direction: row; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-mark">
+      <svg viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="26" height="26" rx="3" fill="#0079C8"/>
+        <text x="4" y="19" font-family="Arial" font-weight="900" font-size="13" fill="white">B</text>
+        <path d="M15 18 Q17 14 19 18" stroke="white" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <line x1="13" y1="18" x2="21" y2="18" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="nav-logo-text">Bupa Technology <span>Dev Standards</span></div>
+  </div>
+  <div class="nav-divider"></div>
+  <div class="nav-tabs">
+    <a class="nav-tab active" href="#apis">APIs <span class="nav-badge">TR01AP</span></a>
+    <a class="nav-tab" href="#sdlc">SDLC <span class="nav-badge">TR01ADS</span></a>
+    <a class="nav-tab" href="#secure-dev">Secure Dev <span class="nav-badge">SDE</span></a>
+    <a class="nav-tab" href="#checklist">Checklist</a>
+    <a class="nav-tab" href="#ejemplos">Ejemplos .NET</a>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow">Guía de Desarrollo · .NET 8 · Azure · SQL Server</div>
+      <h1>Estándares de Desarrollo<br>para Equipos de Ingeniería</h1>
+      <p class="hero-sub">Resumen ejecutivo de los estándares TR01AP, TR01ADS y SDE con ejemplos prácticos de implementación en C# / .NET 8 y SQL Server sobre Azure. Incluye FluentValidation, decoradores de autorización y Correlation ID en headers.</p>
+      <div class="stack-pills">
+        <span class="pill pill-blue">.NET 8 / ASP.NET Core</span>
+        <span class="pill pill-blue">Azure API Management</span>
+        <span class="pill pill-blue">Azure Key Vault</span>
+        <span class="pill pill-blue">Microsoft Entra ID</span>
+        <span class="pill pill-teal">SQL Server / Azure SQL</span>
+        <span class="pill pill-teal">Azure DevOps CI/CD</span>
+        <span class="pill pill-warm">OWASP API Top 10</span>
+        <span class="pill pill-warm">FluentValidation</span>
+        <span class="pill pill-warm">JWT / OAuth 2.0</span>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="stat-num">29</div>
+        <div class="stat-label">directivas TR01AP</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">38</div>
+        <div class="stat-label">directivas TR01ADS</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">19</div>
+        <div class="stat-label">controles SDE</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ── LAYOUT ── -->
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-section-title">APIs — TR01AP</div>
+    <a class="sidebar-link active" href="#apis-general"><span class="sdot sdot-blue"></span>Requerimientos generales</a>
+    <a class="sidebar-link" href="#apis-auth"><span class="sdot sdot-blue"></span>Autenticación y autorización</a>
+    <a class="sidebar-link" href="#apis-security"><span class="sdot sdot-blue"></span>Seguridad y secretos</a>
+    <a class="sidebar-link" href="#apis-logging"><span class="sdot sdot-blue"></span>Auditoría y logs</a>
+
+    <div class="sidebar-section-title">App Dev — TR01ADS</div>
+    <a class="sidebar-link" href="#sdlc-approach"><span class="sdot sdot-teal"></span>Metodología y diseño</a>
+    <a class="sidebar-link" href="#sdlc-build"><span class="sdot sdot-teal"></span>Build y desarrollo</a>
+    <a class="sidebar-link" href="#sdlc-envs"><span class="sdot sdot-teal"></span>Gestión de ambientes</a>
+    <a class="sidebar-link" href="#sdlc-test"><span class="sdot sdot-teal"></span>Testing y calidad</a>
+    <a class="sidebar-link" href="#sdlc-db"><span class="sdot sdot-teal"></span>Base de datos</a>
+
+    <div class="sidebar-section-title">Secure Dev — SDE</div>
+    <a class="sidebar-link" href="#sde-design"><span class="sdot sdot-warm"></span>Diseño seguro</a>
+    <a class="sidebar-link" href="#sde-build"><span class="sdot sdot-warm"></span>Build seguro</a>
+    <a class="sidebar-link" href="#sde-testing"><span class="sdot sdot-warm"></span>Testing de seguridad</a>
+    <a class="sidebar-link" href="#sde-release"><span class="sdot sdot-warm"></span>Release y PIR</a>
+
+    <div class="sidebar-section-title">Referencia rápida</div>
+    <a class="sidebar-link" href="#checklist"><span class="sdot sdot-red"></span>Checklist por sprint</a>
+    <a class="sidebar-link" href="#ejemplos"><span class="sdot sdot-red"></span>Ejemplos .NET</a>
+  </aside>
+
+  <!-- CONTENT -->
+  <main class="content">
+
+    <!-- ===== APIs ===== -->
+    <section class="section" id="apis">
+      <div class="section-header">
+        <div class="section-icon icon-blue">⬡</div>
+        <div>
+          <h2>Estándar de APIs — TR01AP v1.2</h2>
+          <div class="section-desc">Requisitos para el desarrollo y consumo de APIs. Aplica a todos los equipos que construyan o consuman APIs en el stack .NET / Azure.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- APIs: Generales -->
+    <section class="section" id="apis-general">
+      <h3 class="sub">// Requerimientos generales</h3>
+      <div class="directives-grid">
+        <div class="directive"><span class="dir-id dir-blue">TR01AP01</span><div><div class="dir-title">Gateway de API obligatorio</div><div class="dir-body">Toda API desarrollada u hospedada debe publicarse a través de un API gateway con controles de seguridad centralizados. En Azure: <strong>Azure API Management (APIM)</strong>.</div></div></div>
+        <div class="directive"><span class="dir-id dir-blue">TR01AP03</span><div><div class="dir-title">Validación de entradas</div><div class="dir-body">Toda entrada de un request debe validarse: longitud, rango, formato y tipo. Si falla, el request se rechaza y se gestiona como excepción. Usar <strong>FluentValidation</strong> en .NET.</div></div></div>
+        <div class="directive"><span class="dir-id dir-blue">TR01AP04</span><div><div class="dir-title">No redirigir HTTP → HTTPS</div><div class="dir-body">Las peticiones HTTP no deben redirigirse a HTTPS; deben <em>descartarse</em>. En APIM, configurar políticas para rechazar tráfico no cifrado.</div></div></div>
+        <div class="directive"><span class="dir-id dir-blue">TR01AP05</span><div><div class="dir-title">Sin secretos en URLs</div><div class="dir-body">API keys, credenciales, tokens de sesión y PII nunca deben incluirse en URLs ni query strings.</div></div></div>
+        <div class="directive"><span class="dir-id dir-blue">TR01AP07</span><div><div class="dir-title">Mensajes de error genéricos</div><div class="dir-body">Los errores no deben exponer call stacks ni hints internos. Usar siempre mensajes genéricos. Registrar el detalle en logs internos, nunca en la respuesta al cliente.</div></div></div>
+      </div>
+
+      <!-- FluentValidation example -->
+      <div class="example-block">
+        <div class="example-header">
+          <span class="example-label">✓ Validación con FluentValidation — TR01AP03</span>
+          <span class="example-lang">C# / .NET 8</span>
+        </div>
+<pre><span class="cm">// Instalar: dotnet add package FluentValidation.AspNetCore</span>
+<span class="cm">// Validator — TR01AP03: longitud, rango, formato y tipo</span>
+<span class="kw">public class</span> <span class="cls">CreateOrderValidator</span> : <span class="cls">AbstractValidator</span>&lt;<span class="cls">CreateOrderRequest</span>&gt;
+{
+    <span class="kw">public</span> <span class="fn">CreateOrderValidator</span>()
+    {
+        <span class="fn">RuleFor</span>(x => x.CustomerId)
+            .<span class="fn">NotEmpty</span>()
+            .<span class="fn">Length</span>(<span class="num">1</span>, <span class="num">50</span>)
+            .<span class="fn">Matches</span>(<span class="str">@"^[A-Za-z0-9\-]+$"</span>)      <span class="cm">// sin caracteres especiales</span>
+            .<span class="fn">WithMessage</span>(<span class="str">"Invalid customer identifier"</span>);
+
+        <span class="fn">RuleFor</span>(x => x.Quantity)
+            .<span class="fn">InclusiveBetween</span>(<span class="num">1</span>, <span class="num">1000</span>)
+            .<span class="fn">WithMessage</span>(<span class="str">"Quantity must be between 1 and 1000"</span>);
+
+        <span class="fn">RuleFor</span>(x => x.ProductCode)
+            .<span class="fn">NotEmpty</span>()
+            .<span class="fn">Matches</span>(<span class="str">@"^[A-Z]{3}-\d{6}$"</span>)
+            .<span class="fn">WithMessage</span>(<span class="str">"Invalid product code format"</span>);
+
+        <span class="fn">RuleFor</span>(x => x.Notes)
+            .<span class="fn">MaximumLength</span>(<span class="num">500</span>)
+            .<span class="fn">When</span>(x => x.Notes <span class="kw">is not null</span>);
+    }
+}
+
+<span class="cm">// Registro en Program.cs</span>
+builder.Services
+    .<span class="fn">AddFluentValidationAutoValidation</span>()
+    .<span class="fn">AddValidatorsFromAssemblyContaining</span>&lt;<span class="cls">CreateOrderValidator</span>&gt;();
+
+<span class="cm">// TR01AP07: Error handler global — sin exponer internals</span>
+builder.Services.<span class="fn">AddProblemDetails</span>(opts =>
+    opts.CustomizeProblemDetails = ctx => {
+        ctx.ProblemDetails.Extensions[<span class="str">"traceId"</span>] =
+            ctx.HttpContext.TraceIdentifier; <span class="cm">// solo trace ID</span>
+        ctx.ProblemDetails.Extensions.<span class="fn">Remove</span>(<span class="str">"exception"</span>); <span class="cm">// nunca stack</span>
+    });</pre>
+      </div>
+
+      <!-- Correlation ID example -->
+      <div class="example-block">
+        <div class="example-header">
+          <span class="example-label">✓ Correlation ID en headers para trazabilidad — TR01AP28/29</span>
+          <span class="example-lang">C# / ASP.NET Core Middleware</span>
+        </div>
+<pre><span class="cm">// CorrelationIdMiddleware.cs — propagar X-Correlation-ID en toda la traza</span>
+<span class="kw">public class</span> <span class="cls">CorrelationIdMiddleware</span>(<span class="cls">RequestDelegate</span> next)
+{
+    <span class="kw">private const string</span> Header = <span class="str">"X-Correlation-ID"</span>;
+
+    <span class="kw">public async</span> <span class="cls">Task</span> <span class="fn">InvokeAsync</span>(<span class="cls">HttpContext</span> context)
+    {
+        <span class="cm">// Aceptar correlation ID del cliente o generar uno nuevo</span>
+        <span class="kw">var</span> correlationId = context.Request.Headers[Header].FirstOrDefault()
+            ?? <span class="cls">Guid</span>.<span class="fn">NewGuid</span>().<span class="fn">ToString</span>(<span class="str">"N"</span>);
+
+        <span class="cm">// Enriquecer el contexto de logging para toda la request</span>
+        <span class="kw">using</span> (<span class="cls">LogContext</span>.<span class="fn">PushProperty</span>(<span class="str">"CorrelationId"</span>, correlationId))
+        {
+            context.Items[Header] = correlationId;
+            context.Response.Headers[Header] = correlationId; <span class="cm">// regresal al cliente</span>
+            <span class="kw">await</span> <span class="fn">next</span>(context);
+        }
+    }
+}
+
+<span class="cm">// Extension para HttpClient saliente — propagar en llamadas entre servicios</span>
+<span class="kw">public class</span> <span class="cls">CorrelationIdHandler</span>(<span class="cls">IHttpContextAccessor</span> accessor) : <span class="cls">DelegatingHandler</span>
+{
+    <span class="kw">protected override</span> <span class="cls">Task</span>&lt;<span class="cls">HttpResponseMessage</span>&gt; <span class="fn">SendAsync</span>(
+        <span class="cls">HttpRequestMessage</span> request, <span class="cls">CancellationToken</span> ct)
+    {
+        <span class="kw">var</span> correlationId = accessor.HttpContext?.Items[<span class="str">"X-Correlation-ID"</span>]?.<span class="fn">ToString</span>();
+        <span class="kw">if</span> (correlationId <span class="kw">is not null</span>)
+            request.Headers.<span class="fn">TryAddWithoutValidation</span>(<span class="str">"X-Correlation-ID"</span>, correlationId);
+        <span class="kw">return</span> <span class="kw">base</span>.<span class="fn">SendAsync</span>(request, ct);
+    }
+}
+
+<span class="cm">// Program.cs — registrar middleware y handler</span>
+app.<span class="fn">UseMiddleware</span>&lt;<span class="cls">CorrelationIdMiddleware</span>&gt;(); <span class="cm">// primero en el pipeline</span>
+builder.Services.<span class="fn">AddHttpContextAccessor</span>();
+builder.Services.<span class="fn">AddTransient</span>&lt;<span class="cls">CorrelationIdHandler</span>&gt;();
+builder.Services.<span class="fn">AddHttpClient</span>&lt;<span class="cls">IPaymentClient</span>, <span class="cls">PaymentClient</span>&gt;()
+    .<span class="fn">AddHttpMessageHandler</span>&lt;<span class="cls">CorrelationIdHandler</span>&gt;();</pre>
+      </div>
+    </section>
+
+    <!-- APIs: Auth -->
+    <section class="section" id="apis-auth">
+      <h3 class="sub">// Autenticación y autorización</h3>
+      <div class="directives-grid">
+        <div class="directive"><span class="dir-id dir-blue">TR01AP11</span><div><div class="dir-title">OAuth 2.0 / OIDC obligatorio</div><div class="dir-body">Se debe implementar OAuth 2.0 / OpenID Connect en lugar de Basic Auth. En Azure: <strong>Microsoft Entra ID</strong> como IdP.</div></div></div>
+        <div class="directive"><span class="dir-id dir-blue">TR01AP12</span><div><div class="dir-title">API keys únicas por cliente</div><div class="dir-body">Cada cliente o consumidor debe tener su propia API key. No compartir keys entre aplicaciones o entornos.</div></div></div>
+        <div class="directive"><span class="dir-id dir-blue">TR01AP14</span><div><div class="dir-title">API keys: mínimo 32 caracteres alfanuméricos</div><div class="dir-body">Todas las API keys deben ser únicas, alfanuméricas y de al menos 32 caracteres.</div></div></div>
+        <div class="directive"><span class="dir-id dir-blue">TR01AP15</span><div><div class="dir-title">JWT para control de acceso granular</div><div class="dir-body">Usar JSON Web Tokens con claims para determinar si el caller puede acceder al recurso. Los scopes y roles deben mapearse desde el token sin consultar estado externo.</div></div></div>
+        <div class="directive"><span class="dir-id dir-blue">TR01AP16</span><div><div class="dir-title">Validar roles/scopes en el gateway</div><div class="dir-body">La verificación de roles y scopes ocurre en APIM (control grueso) y en cada endpoint del servicio (control fino) mediante decoradores de autorización.</div></div></div>
+        <div class="directive"><span class="dir-id dir-blue">TR01AP17</span><div><div class="dir-title">Verificar derechos sobre el recurso</div><div class="dir-body">La implementación de la API debe verificar que el caller tiene derechos sobre el dato específico solicitado, no solo que está autenticado.</div></div></div>
+        <div class="directive"><span class="dir-id dir-blue">TR01AP19</span><div><div class="dir-title">Rate limiting y throttling</div><div class="dir-body">Proteger contra picos y abuso con quotas y throttling. Azure APIM tiene políticas nativas de rate-limit por suscripción y por clave.</div></div></div>
+      </div>
+
+      <!-- Decorators + JWT example -->
+      <div class="example-block">
+        <div class="example-header">
+          <span class="example-label">✓ Decoradores de autorización con claims del token — TR01AP15/16/17</span>
+          <span class="example-lang">C# / .NET 8</span>
+        </div>
+<pre><span class="cm">// ── 1. Definir requirement y handler basados en claims del JWT ──</span>
+<span class="kw">public record</span> <span class="cls">ScopeRequirement</span>(<span class="kw">string</span> Scope) : <span class="cls">IAuthorizationRequirement</span>;
+
+<span class="kw">public class</span> <span class="cls">ScopeHandler</span> : <span class="cls">AuthorizationHandler</span>&lt;<span class="cls">ScopeRequirement</span>&gt;
+{
+    <span class="kw">protected override</span> <span class="cls">Task</span> <span class="fn">HandleRequirementAsync</span>(
+        <span class="cls">AuthorizationHandlerContext</span> ctx, <span class="cls">ScopeRequirement</span> req)
+    {
+        <span class="cm">// Lee claim 'scp' o 'http://schemas.microsoft.com/identity/claims/scope'</span>
+        <span class="kw">var</span> scopes = ctx.User.<span class="fn">FindFirst</span>(<span class="str">"scp"</span>)?.Value?.Split(<span class="str">' '</span>)
+                  ?? ctx.User.<span class="fn">FindFirst</span>(<span class="str">"http://schemas.microsoft.com/identity/claims/scope"</span>)
+                            ?.Value?.Split(<span class="str">' '</span>)
+                  ?? [];
+
+        <span class="kw">if</span> (scopes.<span class="fn">Contains</span>(req.Scope, <span class="cls">StringComparer</span>.OrdinalIgnoreCase))
+            ctx.<span class="fn">Succeed</span>(req);
+
+        <span class="kw">return</span> <span class="cls">Task</span>.CompletedTask;
+    }
+}
+
+<span class="cm">// ── 2. Registrar políticas en Program.cs (TR01AP16) ──</span>
+builder.Services.<span class="fn">AddAuthorization</span>(opts =>
+{
+    opts.<span class="fn">AddPolicy</span>(<span class="str">"Orders.Read"</span>,  p => p.<span class="fn">AddRequirements</span>(<span class="kw">new</span> <span class="cls">ScopeRequirement</span>(<span class="str">"Orders.Read"</span>)));
+    opts.<span class="fn">AddPolicy</span>(<span class="str">"Orders.Write"</span>, p => p.<span class="fn">AddRequirements</span>(<span class="kw">new</span> <span class="cls">ScopeRequirement</span>(<span class="str">"Orders.Write"</span>)));
+    opts.<span class="fn">AddPolicy</span>(<span class="str">"Admin"</span>, p => p
+        .<span class="fn">AddRequirements</span>(<span class="kw">new</span> <span class="cls">ScopeRequirement</span>(<span class="str">"Orders.Write"</span>))
+        .<span class="fn">RequireRole</span>(<span class="str">"TechAdmin"</span>));  <span class="cm">// claim 'roles' del token</span>
+});
+builder.Services.<span class="fn">AddSingleton</span>&lt;<span class="cls">IAuthorizationHandler</span>, <span class="cls">ScopeHandler</span>&gt;();
+
+<span class="cm">// ── 3. Decoradores en el controlador — TR01AP15, TR01AP16, TR01AP17 ──</span>
+[<span class="cls">ApiController</span>]
+[<span class="cls">Route</span>(<span class="str">"api/v{version:apiVersion}/[controller]"</span>)]
+[<span class="cls">Authorize</span>]  <span class="cm">// todos los endpoints requieren token válido</span>
+<span class="kw">public class</span> <span class="cls">OrdersController</span>(
+    <span class="cls">IOrderService</span> svc,
+    <span class="cls">ILogger</span>&lt;<span class="cls">OrdersController</span>&gt; log,
+    <span class="cls">IHttpContextAccessor</span> http) : <span class="cls">ControllerBase</span>
+{
+    <span class="cm">// GET — scope 'Orders.Read' leído del JWT, sin estado externo</span>
+    [<span class="dec">[HttpGet("{id:guid}")]</span>]
+    [<span class="dec">[Authorize(Policy = "Orders.Read")]</span>]
+    <span class="kw">public async</span> <span class="cls">Task</span>&lt;<span class="cls">IActionResult</span>&gt; <span class="fn">GetOrder</span>(Guid id)
+    {
+        <span class="kw">var</span> tenantId  = User.<span class="fn">GetTenantId</span>();   <span class="cm">// claim 'tid' del JWT</span>
+        <span class="kw">var</span> correlId  = http.HttpContext!.Items[<span class="str">"X-Correlation-ID"</span>];
+        <span class="kw">var</span> order = <span class="kw">await</span> svc.<span class="fn">GetByIdAsync</span>(id, tenantId);
+
+        <span class="kw">if</span> (order <span class="kw">is null</span>)
+            <span class="kw">return</span> <span class="fn">NotFound</span>(<span class="kw">new</span> { error = <span class="str">"Resource not found"</span>, correlId });
+
+        <span class="cm">// TR01AP17: verificar ownership del recurso concreto</span>
+        <span class="kw">if</span> (order.TenantId != tenantId)
+        {
+            log.<span class="fn">LogWarning</span>(<span class="str">"Forbidden {OrderId} tenant={TenantId} corr={CorrelationId}"</span>,
+                id, tenantId, correlId);
+            <span class="kw">return</span> <span class="fn">Forbid</span>();
+        }
+        <span class="kw">return</span> <span class="fn">Ok</span>(order.<span class="fn">ToDto</span>());
+    }
+
+    <span class="cm">// POST — scope 'Orders.Write'</span>
+    [<span class="dec">[HttpPost]</span>]
+    [<span class="dec">[Authorize(Policy = "Orders.Write")]</span>]
+    <span class="kw">public async</span> <span class="cls">Task</span>&lt;<span class="cls">IActionResult</span>&gt; <span class="fn">CreateOrder</span>([<span class="cls">FromBody</span>] <span class="cls">CreateOrderRequest</span> req)
+    {
+        <span class="cm">// FluentValidation ya ejecutó la validación automáticamente (TR01AP03)</span>
+        <span class="cm">// Si llegamos aquí, el modelo es válido</span>
+        <span class="kw">var</span> order = <span class="kw">await</span> svc.<span class="fn">CreateAsync</span>(req, User.<span class="fn">GetTenantId</span>());
+        <span class="kw">return</span> <span class="fn">CreatedAtAction</span>(<span class="kw">nameof</span>(GetOrder), <span class="kw">new</span> { id = order.Id }, order.<span class="fn">ToDto</span>());
+    }
+
+    <span class="cm">// DELETE — requiere scope Write + rol Admin</span>
+    [<span class="dec">[HttpDelete("{id:guid}")]</span>]
+    [<span class="dec">[Authorize(Policy = "Admin")]</span>]
+    <span class="kw">public async</span> <span class="cls">Task</span>&lt;<span class="cls">IActionResult</span>&gt; <span class="fn">DeleteOrder</span>(Guid id)
+    {
+        <span class="kw">await</span> svc.<span class="fn">DeleteAsync</span>(id, User.<span class="fn">GetTenantId</span>());
+        <span class="kw">return</span> <span class="fn">NoContent</span>();
+    }
+}</pre>
+      </div>
+
+      <div class="callout callout-info">
+        <span class="callout-icon">ℹ</span>
+        <span><strong>TR01AP16 — Doble capa de autorización:</strong> APIM valida el scope a nivel gateway (control grueso). El handler <code>ScopeRequirement</code> dentro del servicio aplica control fino por endpoint. El claim <code>tid</code> del token garantiza aislamiento multi-tenant sin consultas adicionales a base de datos.</span>
+      </div>
+    </section>
+
+    <!-- APIs: Security -->
+    <section class="section" id="apis-security">
+      <h3 class="sub">// Seguridad y almacenamiento de secretos</h3>
+      <div class="directives-grid">
+        <div class="directive"><span class="dir-id dir-blue">TR01AP22</span><div><div class="dir-title">Mitigar OWASP API Top 10</div><div class="dir-body">Todas las APIs deben mitigar como mínimo el OWASP API Security Top 10: Broken Object Level Auth, Broken Authentication, Excessive Data Exposure, etc.</div></div></div>
+        <div class="directive"><span class="dir-id dir-blue">TR01AP23</span><div><div class="dir-title">WAF para APIs externas</div><div class="dir-body">Toda API expuesta externamente que cruce zona de confianza debe estar detrás de un WAF. En Azure: <strong>Azure Front Door WAF</strong> o <strong>Application Gateway WAF</strong>.</div></div></div>
+        <div class="directive"><span class="dir-id dir-blue">TR01AP25</span><div><div class="dir-title">Cifrado de tráfico TLS 1.2+</div><div class="dir-body">Todo el tráfico debe cifrarse. TLS 1.2 mínimo obligatorio; TLS 1.3 recomendado. APIM y App Service tienen esta configuración nativa.</div></div></div>
+        <div class="directive"><span class="dir-id dir-blue">TR01AP26</span><div><div class="dir-title">Secretos en Key Vault — nunca en código</div><div class="dir-body">API keys y secretos deben almacenarse cifrados en <strong>Azure Key Vault</strong>. Nunca embebidos en código, scripts o archivos de configuración sin cifrar.</div></div></div>
+      </div>
+
+      <div class="example-block">
+        <div class="example-header">
+          <span class="example-label">✓ Azure Key Vault con Managed Identity — TR01AP26</span>
+          <span class="example-lang">C# / .NET 8</span>
+        </div>
+<pre><span class="cm">// Program.cs — cargar secretos desde Key Vault sin credenciales en código</span>
+builder.Configuration.<span class="fn">AddAzureKeyVault</span>(
+    <span class="kw">new</span> <span class="cls">Uri</span>($<span class="str">"https://{builder.Configuration["KvName"]}.vault.azure.net/"</span>),
+    <span class="kw">new</span> <span class="cls">DefaultAzureCredential</span>()); <span class="cm">// Managed Identity en Azure, az login en local</span>
+
+<span class="cm">// appsettings.json — solo estructura, CERO valores sensibles</span>
+{
+  <span class="str">"AzureAd"</span>: { <span class="str">"TenantId"</span>: <span class="str">""</span>, <span class="str">"ClientId"</span>: <span class="str">""</span> }, <span class="cm">// vars de entorno en runtime</span>
+  <span class="str">"ConnectionStrings"</span>: { <span class="str">"DefaultConnection"</span>: <span class="str">""</span> }  <span class="cm">// viene de Key Vault</span>
+}
+
+<span class="cm">// ❌ TR01AP26 VIOLACIÓN — nunca esto:</span>
+<span class="kw">private const string</span> ApiKey = <span class="str">"sk-prod-abc123xyz987..."</span>; <span class="cm">// PROHIBIDO</span></pre>
+      </div>
+    </section>
+
+    <!-- APIs: Logging -->
+    <section class="section" id="apis-logging">
+      <h3 class="sub">// Auditoría, logs y Correlation ID</h3>
+      <div class="directives-grid">
+        <div class="directive"><span class="dir-id dir-blue">TR01AP28</span><div><div class="dir-title">Monitoreo y alertas automáticas</div><div class="dir-body">Toda API debe tener monitoreo, detección y alertas cuando se acerquen o superen umbrales, o cuando ocurran violaciones de política.</div></div></div>
+        <div class="directive"><span class="dir-id dir-blue">TR01AP29</span><div><div class="dir-title">Logs hacia SIEM con Correlation ID</div><div class="dir-body">Todos los logs deben enviarse a una herramienta SIEM. El <strong>Correlation ID</strong> debe enriquecer todos los registros para permitir trazabilidad end-to-end entre microservicios.</div></div></div>
+      </div>
+
+      <div class="example-block">
+        <div class="example-header">
+          <span class="example-label">✓ Serilog con Correlation ID y Application Insights — TR01AP28/29</span>
+          <span class="example-lang">C# / .NET 8</span>
+        </div>
+<pre><span class="cm">// Program.cs — Serilog enriquecido con correlation ID</span>
+builder.Host.<span class="fn">UseSerilog</span>((ctx, svc, cfg) => cfg
+    .<span class="fn">ReadFrom</span>.<span class="fn">Configuration</span>(ctx.Configuration)
+    .<span class="fn">ReadFrom</span>.<span class="fn">Services</span>(svc)
+    .<span class="fn">Enrich</span>.<span class="fn">FromLogContext</span>()                 <span class="cm">// recibe CorrelationId del middleware</span>
+    .<span class="fn">Enrich</span>.<span class="fn">WithProperty</span>(<span class="str">"Service"</span>, <span class="str">"OrdersApi"</span>)
+    .<span class="fn">Enrich</span>.<span class="fn">WithProperty</span>(<span class="str">"Environment"</span>, ctx.HostingEnvironment.EnvironmentName)
+    .<span class="fn">WriteTo</span>.<span class="fn">ApplicationInsights</span>(
+        svc.<span class="fn">GetRequiredService</span>&lt;<span class="cls">TelemetryConfiguration</span>&gt;(),
+        <span class="cls">TelemetryConverter</span>.Traces)
+    .<span class="fn">WriteTo</span>.<span class="fn">Console</span>(outputTemplate:
+        <span class="str">"[{Timestamp:HH:mm:ss} {Level:u3}] {CorrelationId} {Message:lj}{NewLine}{Exception}"</span>));
+
+<span class="cm">// appsettings.json — output template con CorrelationId</span>
+<span class="cm">// Resultado en log: [14:23:01 INF] a1b2c3d4 GET /api/orders/42 → 200 OK (45ms)</span>
+
+<span class="cm">// Loguear eventos de seguridad — NUNCA PII, siempre con correlationId</span>
+_logger.<span class="fn">LogWarning</span>(
+    <span class="str">"Unauthorized access {Endpoint} tenant={TenantId} corr={CorrelationId}"</span>,
+    endpoint, tenantId, HttpContext.Items[<span class="str">"X-Correlation-ID"</span>]);</pre>
+      </div>
+    </section>
+
+    <!-- ===== SDLC ===== -->
+    <section class="section" id="sdlc">
+      <div class="section-header">
+        <div class="section-icon icon-teal">⬡</div>
+        <div>
+          <h2>Desarrollo de Aplicaciones — TR01ADS v1.0</h2>
+          <div class="section-desc">Regula el ciclo completo del software: diseño, build, ambientes, testing y governance. Aplica a todo software desarrollado internamente.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sdlc-approach">
+      <h3 class="sub">// Metodología y diseño</h3>
+      <div class="directives-grid">
+        <div class="directive"><span class="dir-id dir-teal">TR01ADS01</span><div><div class="dir-title">Metodología reconocida de la industria</div><div class="dir-body">Todo desarrollo debe usar Agile/Scrum, SAFe o equivalente, cubriendo el ciclo completo y cumpliendo requerimientos legales y regulatorios.</div></div></div>
+        <div class="directive"><span class="dir-id dir-teal">TR01ADS05</span><div><div class="dir-title">High-Level Design o Intentional Architecture</div><div class="dir-body">Debe existir un HLD por aplicación (hardware, red, datos, integración, componentes). Para Agile: Intentional Architecture documentada y actualizada por sprint.</div></div></div>
+        <div class="directive"><span class="dir-id dir-teal">TR01ADS08</span><div><div class="dir-title">Security by design</div><div class="dir-body">Seguridad y privacidad deben incorporarse en TODOS los requerimientos funcionales y no-funcionales desde el inicio, independientemente del hosting o tecnología.</div></div></div>
+        <div class="directive"><span class="dir-id dir-teal">TR01ADS09</span><div><div class="dir-title">Interoperabilidad y portabilidad</div><div class="dir-body">Diseñar usando buenas prácticas y APIs. Documentar decisiones de diseño específicas de plataforma (ej: features exclusivos de Azure) que restrinjan la portabilidad.</div></div></div>
+      </div>
+    </section>
+
+    <section class="section" id="sdlc-build">
+      <h3 class="sub">// Build y desarrollo seguro</h3>
+      <div class="directives-grid">
+        <div class="directive"><span class="dir-id dir-teal">TR01ADS10</span><div><div class="dir-title">Estándares de código seguro</div><div class="dir-body">Seguir OWASP Top 10, SANS Top 25 y CERT Secure Coding. Todo código bajo control de versiones con estrategia de branching definida.</div></div></div>
+        <div class="directive"><span class="dir-id dir-teal">TR01ADS13</span><div><div class="dir-title">Cero hardcoding de secretos</div><div class="dir-body">Ninguna credencial, password, token o secret debe embeberse en el código fuente. Sin excepción: usar Azure Key Vault + DefaultAzureCredential.</div></div></div>
+        <div class="directive"><span class="dir-id dir-teal">TR01ADS18</span><div><div class="dir-title">Separación estricta configuración / código</div><div class="dir-body">Los elementos de configuración (connection strings, endpoints, flags) deben estar estrictamente separados del código fuente. Usar el patrón Options de .NET.</div></div></div>
+      </div>
+
+      <div class="example-block">
+        <div class="example-header">
+          <span class="example-label">✓ FluentValidation avanzado con sanitización — TR01ADS10/TR01AP03</span>
+          <span class="example-lang">C# / .NET 8</span>
+        </div>
+<pre><span class="cm">// Validator con reglas de negocio y sanitización — TR01AP03 + TR01ADS10</span>
+<span class="kw">public class</span> <span class="cls">UpdateProductValidator</span> : <span class="cls">AbstractValidator</span>&lt;<span class="cls">UpdateProductRequest</span>&gt;
+{
+    <span class="kw">private static readonly</span> <span class="cls">Regex</span> SafeText = <span class="kw">new</span>(<span class="str">@"^[\w\s\-\.,áéíóúñÁÉÍÓÚÑ]{1,200}$"</span>,
+        RegexOptions.Compiled);
+
+    <span class="kw">public</span> <span class="fn">UpdateProductValidator</span>()
+    {
+        <span class="fn">RuleFor</span>(x => x.Name)
+            .<span class="fn">NotEmpty</span>().<span class="fn">MaximumLength</span>(<span class="num">200</span>)
+            .<span class="fn">Must</span>(v => SafeText.<span class="fn">IsMatch</span>(v))
+            .<span class="fn">WithMessage</span>(<span class="str">"Name contains invalid characters"</span>);
+
+        <span class="fn">RuleFor</span>(x => x.Price)
+            .<span class="fn">GreaterThan</span>(<span class="num">0</span>).<span class="fn">LessThanOrEqualTo</span>(<span class="num">999999.99m</span>)
+            .<span class="fn">PrecisionScale</span>(<span class="num">10</span>, <span class="num">2</span>, <span class="kw">false</span>)  <span class="cm">// máx 2 decimales</span>
+            .<span class="fn">WithMessage</span>(<span class="str">"Invalid price value"</span>);
+
+        <span class="fn">RuleFor</span>(x => x.CategoryId)
+            .<span class="fn">NotEmpty</span>()
+            .<span class="fn">MustAsync</span>(<span class="kw">async</span> (id, ct) =>
+                <span class="kw">await</span> _categoryRepo.<span class="fn">ExistsAsync</span>(id, ct)) <span class="cm">// validación de negocio</span>
+            .<span class="fn">WithMessage</span>(<span class="str">"Category not found"</span>);
+
+        <span class="fn">RuleFor</span>(x => x.Tags)
+            .<span class="fn">Must</span>(tags => tags == <span class="kw">null</span> || tags.Count &lt;= <span class="num">10</span>)
+            .<span class="fn">WithMessage</span>(<span class="str">"Maximum 10 tags allowed"</span>);
+
+        <span class="fn">RuleForEach</span>(x => x.Tags)
+            .<span class="fn">Length</span>(<span class="num">1</span>, <span class="num">50</span>)
+            .<span class="fn">Matches</span>(<span class="str">@"^[a-z0-9\-]+$"</span>)
+            .<span class="fn">WithMessage</span>(<span class="str">"Tags must be lowercase alphanumeric"</span>);
+    }
+}</pre>
+      </div>
+    </section>
+
+    <section class="section" id="sdlc-envs">
+      <h3 class="sub">// Gestión de ambientes</h3>
+      <div class="directives-grid">
+        <div class="directive"><span class="dir-id dir-teal">TR01ADS14</span><div><div class="dir-title">Separación dev / test / prod</div><div class="dir-body">Ambientes estrictamente separados con acceso de least-privilege y segregación de funciones. Cuentas dedicadas por ambiente, nunca compartidas.</div></div></div>
+        <div class="directive"><span class="dir-id dir-teal">TR01ADS17</span><div><div class="dir-title">Release strategy automatizada</div><div class="dir-body">Movimiento entre ambientes mediante CI/CD automatizado. Usar staging slots en Azure App Service para despliegues con zero-downtime.</div></div></div>
+        <div class="directive"><span class="dir-id dir-teal">TR01ADS19</span><div><div class="dir-title">Limpiar datos de prueba antes de prod</div><div class="dir-body">Datos ficticios, cuentas de test, passwords, environment variables de desarrollo y logging de debug deben removerse antes de ir a producción.</div></div></div>
+      </div>
+
+      <div class="example-block">
+        <div class="example-header">
+          <span class="example-label">✓ Pipeline CI/CD con gate de seguridad — TR01ADS17 + SDE-120</span>
+          <span class="example-lang">YAML / Azure DevOps</span>
+        </div>
+<pre><span class="cm"># azure-pipelines.yml — Pipeline con Correlation ID en artefactos y gates</span>
+<span class="attr">trigger</span>: [ <span class="str">main</span>, <span class="str">release/*</span> ]
+
+<span class="attr">variables</span>:
+  <span class="attr">buildId</span>: <span class="str">$(Build.BuildId)</span>
+  <span class="attr">correlationRef</span>: <span class="str">$(Build.SourceVersion)</span>  <span class="cm"># commit SHA como trazabilidad</span>
+
+<span class="attr">stages</span>:
+  - <span class="attr">stage</span>: <span class="val">Build</span>
+    <span class="attr">jobs</span>:
+      - <span class="attr">job</span>: <span class="val">BuildTest</span>
+        <span class="attr">steps</span>:
+          - <span class="fn">task</span>: <span class="val">DotNetCoreCLI@2</span>
+            <span class="attr">inputs</span>: { <span class="attr">command</span>: <span class="str">'build'</span> }
+          - <span class="fn">task</span>: <span class="val">DotNetCoreCLI@2</span>
+            <span class="attr">inputs</span>: { <span class="attr">command</span>: <span class="str">'test'</span>, <span class="attr">arguments</span>: <span class="str">'--collect:"Code Coverage"'</span> }
+          <span class="cm"># SAST — SDE-110</span>
+          - <span class="fn">task</span>: <span class="val">SonarQubePrepare@5</span>
+            <span class="attr">inputs</span>: { <span class="attr">SonarQube</span>: <span class="str">'SonarQube'</span>, <span class="attr">scannerMode</span>: <span class="str">'MSBuild'</span> }
+          - <span class="fn">task</span>: <span class="val">SonarQubeAnalyze@5</span>
+          - <span class="fn">task</span>: <span class="val">SonarQubePublish@5</span>
+          <span class="cm"># SCA — SDE-060, SDE-110</span>
+          - <span class="fn">task</span>: <span class="val">dependency-check-build-task@6</span>
+            <span class="attr">inputs</span>: { <span class="attr">failOnCVSS</span>: <span class="str">'7'</span> }  <span class="cm"># SDE-120: bloquea si CVSS >= 7</span>
+          <span class="cm"># SBOM — SDE-060</span>
+          - <span class="fn">script</span>: dotnet CycloneDX . -o $(Build.ArtifactStagingDirectory)/sbom
+
+  - <span class="attr">stage</span>: <span class="val">Deploy_Staging</span>
+    <span class="attr">condition</span>: succeeded()
+    <span class="attr">jobs</span>:
+      - <span class="attr">deployment</span>: <span class="val">Staging</span>
+        <span class="attr">environment</span>: <span class="str">'staging'</span>   <span class="cm"># requiere aprobación manual</span>
+        <span class="attr">strategy</span>:
+          <span class="attr">runOnce</span>:
+            <span class="attr">deploy</span>:
+              <span class="attr">steps</span>:
+              - <span class="fn">task</span>: <span class="val">AzureWebApp@1</span>
+                <span class="attr">inputs</span>: { <span class="attr">deployToSlotOrASE</span>: <span class="kw">true</span>, <span class="attr">slotName</span>: <span class="str">'staging'</span> }</pre>
+      </div>
+    </section>
+
+    <section class="section" id="sdlc-test">
+      <h3 class="sub">// Testing y calidad</h3>
+      <div class="directives-grid">
+        <div class="directive"><span class="dir-id dir-teal">TR01ADS22</span><div><div class="dir-title">Plan de pruebas trazable</div><div class="dir-body">El test plan cubre funcional, no-funcional, seguridad y casos de abuso. Vulnerabilidades críticas y altas deben resolverse ANTES de producción.</div></div></div>
+        <div class="directive"><span class="dir-id dir-teal">TR01ADS23</span><div><div class="dir-title">Sin datos de producción en pruebas</div><div class="dir-body">Datos de producción no deben usarse en test/dev salvo autorización. Los datos de prueba no deben permitir recrear información sensible.</div></div></div>
+        <div class="directive"><span class="dir-id dir-teal">TR01ADS24</span><div><div class="dir-title">SAST + DAST + SCA obligatorios</div><div class="dir-body">Ejecutar Static/Dynamic Application Security Testing y Software Component Analysis. Además: peer review, container security testing e IaC security testing donde aplique.</div></div></div>
+      </div>
+    </section>
+
+    <section class="section" id="sdlc-db">
+      <h3 class="sub">// Seguridad en base de datos — SQL Server</h3>
+      <div class="directives-grid">
+        <div class="directive"><span class="dir-id dir-teal">TR01ADS35</span><div><div class="dir-title">WAF para aplicaciones externas</div><div class="dir-body">Toda aplicación web expuesta externamente, incluyendo APIs, debe estar protegida por WAF (OWASP Top 10 / SANS Top 25).</div></div></div>
+        <div class="directive"><span class="dir-id dir-teal">TR01ADS36</span><div><div class="dir-title">Hardening de base de datos</div><div class="dir-body">Los sistemas de BD deben robustecerse según la clasificación del dato. Datos Confidenciales o superiores requieren protección adicional (database firewall — DBFW). Usar Transparent Data Encryption en Azure SQL.</div></div></div>
+      </div>
+
+      <div class="example-block">
+        <div class="example-header">
+          <span class="example-label">✓ Azure SQL con Managed Identity y EF Core — TR01ADS36</span>
+          <span class="example-lang">C# / EF Core + Azure SQL</span>
+        </div>
+<pre><span class="cm">// Conexión sin contraseña — Managed Identity en Azure (TR01ADS13, TR01ADS36)</span>
+builder.Services.<span class="fn">AddDbContext</span>&lt;<span class="cls">AppDbContext</span>&gt;(opts => opts
+    .<span class="fn">UseSqlServer</span>(builder.Configuration.<span class="fn">GetConnectionString</span>(<span class="str">"AzureSQL"</span>),
+        sql => sql.<span class="fn">EnableRetryOnFailure</span>(<span class="num">3</span>).<span class="fn">CommandTimeout</span>(<span class="num">30</span>)));
+
+<span class="cm">// Connection string en Key Vault — sin password</span>
+<span class="cm">// "Server=tcp:srv.database.windows.net;Database=Db;Authentication=Active Directory Default;"</span>
+
+<span class="cm">// ✓ Consultas parametrizadas con EF Core — previene SQL Injection</span>
+<span class="kw">var</span> orders = <span class="kw">await</span> _ctx.Orders
+    .<span class="fn">Where</span>(o => o.TenantId == tenantId && o.Status == status)
+    .<span class="fn">OrderByDescending</span>(o => o.CreatedAt)
+    .<span class="fn">Select</span>(o => <span class="kw">new</span> <span class="cls">OrderSummaryDto</span>(o.Id, o.Status, o.Total)) <span class="cm">// proyectar</span>
+    .<span class="fn">ToListAsync</span>();
+
+<span class="cm">// ❌ NUNCA string interpolation con input del usuario</span>
+<span class="cm">// await _ctx.Database.ExecuteSqlRawAsync($"SELECT * WHERE Name='{userInput}'");</span></pre>
+      </div>
+    </section>
+
+    <!-- ===== SDE ===== -->
+    <section class="section" id="secure-dev">
+      <div class="section-header">
+        <div class="section-icon icon-warm">⬡</div>
+        <div>
+          <h2>Secure Development Standard — SDE v1.0</h2>
+          <div class="section-desc">Alineado con NIST CSF 2.0. Embebe seguridad en cada fase del SDLC desde diseño hasta mantenimiento.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sde-design">
+      <h3 class="sub">// Diseño seguro</h3>
+      <div class="directives-grid">
+        <div class="directive"><span class="dir-id dir-warm">SDE-010</span><div><div class="dir-title">Seguridad continua en todo el SDLC</div><div class="dir-body">Controles de seguridad presentes y aplicados durante diseño, desarrollo, build, test y release. No es un paso final.</div></div></div>
+        <div class="directive"><span class="dir-id dir-warm">SDE-020</span><div><div class="dir-title">Diseño de seguridad documentado</div><div class="dir-body">Cada sistema debe iniciar con un diseño de seguridad documentado. Objetivos, controles y evidencia de verificación definidos proporcionalmente al modelo de amenazas.</div></div></div>
+        <div class="directive"><span class="dir-id dir-warm">SDE-030</span><div><div class="dir-title">Threat modeling para sistemas críticos</div><div class="dir-body">Sistemas críticos o con datos Confidenciales/Altamente Confidenciales deben pasar por threat modeling ANTES del desarrollo. Framework recomendado: STRIDE.</div></div></div>
+        <div class="directive"><span class="dir-id dir-warm">SDE-040</span><div><div class="dir-title">Prácticas de código seguro documentadas y con tooling</div><div class="dir-body">Prácticas documentadas, aplicadas mediante herramientas (linters, analyzers), revisadas anualmente e incluidas en onboarding del equipo.</div></div></div>
+        <div class="directive"><span class="dir-id dir-warm">SDE-050</span><div><div class="dir-title">Sistemas de IA: seguridad ante amenazas adversariales</div><div class="dir-body">Sistemas de IA deben diseñarse con seguridad como principio central: robustos ante prompt injection, data poisoning y model extraction.</div></div></div>
+      </div>
+
+      <div class="callout callout-info">
+        <span class="callout-icon">ℹ</span>
+        <span><strong>Threat Modeling en .NET:</strong> Usar <strong>Microsoft Threat Modeling Tool</strong> con el framework STRIDE. El output debe incluir el Diagrama de Flujo de Datos (DFD), lista de amenazas y mitigaciones implementadas, guardado en el repositorio junto al código.</span>
+      </div>
+    </section>
+
+    <section class="section" id="sde-build">
+      <h3 class="sub">// Build seguro</h3>
+      <div class="directives-grid">
+        <div class="directive"><span class="dir-id dir-warm">SDE-060</span><div><div class="dir-title">SBOM — Software Bill of Materials</div><div class="dir-body">Todo software y sus componentes deben verificarse en seguridad, licenciamiento y procedencia. Mantener SBOM actualizado con CycloneDX.</div></div></div>
+        <div class="directive"><span class="dir-id dir-warm">SDE-070</span><div><div class="dir-title">Trazabilidad en el pipeline</div><div class="dir-body">Integridad, trazabilidad, versionado y auditabilidad desde commit hasta publicación del artefacto, deployment y rollback. El SHA del commit actúa como Correlation ID del pipeline.</div></div></div>
+        <div class="directive"><span class="dir-id dir-warm">SDE-080</span><div><div class="dir-title">Ambientes de build seguros</div><div class="dir-body">Build agents de Azure DevOps con acceso mínimo necesario (least privilege). Ningún secreto expuesto en variables de pipeline sin marcar como secretas.</div></div></div>
+        <div class="directive"><span class="dir-id dir-warm">SDE-090</span><div><div class="dir-title">Logs de repositorio hacia SIEM</div><div class="dir-body">Todo acceso y cambio a repositorios debe loguearse e integrarse con monitoreo centralizado (Azure Sentinel).</div></div></div>
+      </div>
+    </section>
+
+    <section class="section" id="sde-testing">
+      <h3 class="sub">// Testing de seguridad</h3>
+      <div class="directives-grid">
+        <div class="directive"><span class="dir-id dir-warm">SDE-100</span><div><div class="dir-title">Security testing desde el inicio del SDLC</div><div class="dir-body">El testing de seguridad y SCA debe comenzar al inicio y continuar en todas las etapas. Shift-left security.</div></div></div>
+        <div class="directive"><span class="dir-id dir-warm">SDE-110</span><div><div class="dir-title">SAST + DAST + SCA antes de release</div><div class="dir-body">Todo sistema debe pasar por las tres capas de security testing antes de liberar. Herramientas: SonarQube (SAST), OWASP ZAP (DAST), OWASP Dependency Check (SCA).</div></div></div>
+        <div class="directive"><span class="dir-id dir-warm">SDE-120</span><div><div class="dir-title">Bloquear releases con hallazgos altos</div><div class="dir-body">Hallazgos de riesgo Alto o superior bloquean el pipeline. Solo se puede avanzar con excepción aprobada con controles compensatorios y fecha límite de remediación.</div></div></div>
+        <div class="directive"><span class="dir-id dir-warm">SDE-140</span><div><div class="dir-title">Cobertura: OWASP Top 10 + CWE Top 25</div><div class="dir-body">SAST y DAST deben cubrir como mínimo OWASP Top 10, CWE Top 25 y para APIs: OWASP API Security Top 10.</div></div></div>
+      </div>
+    </section>
+
+    <section class="section" id="sde-release">
+      <h3 class="sub">// Release y post-implementación</h3>
+      <div class="directives-grid">
+        <div class="directive"><span class="dir-id dir-warm">SDE-150</span><div><div class="dir-title">Cumplir todos los requerimientos antes de prod</div><div class="dir-body">Solo promover cuando todos los requerimientos estén cumplidos. Desviaciones requieren aceptación de riesgo explícita y documentada.</div></div></div>
+        <div class="directive"><span class="dir-id dir-warm">SDE-160</span><div><div class="dir-title">Auditoría completa de actividades de test</div><div class="dir-body">Todas las actividades de prueba, configuraciones, resultados y decisiones de promoción deben loguearse con metadata para soporte de auditoría y forensics.</div></div></div>
+        <div class="directive"><span class="dir-id dir-warm">SDE-170</span><div><div class="dir-title">Compartir hallazgos post-implementación</div><div class="dir-body">Los hallazgos de revisiones post-implementación deben compartirse con equipos relevantes y usarse para actualizar registros de riesgo y materiales de onboarding.</div></div></div>
+        <div class="directive"><span class="dir-id dir-warm">SDE-180</span><div><div class="dir-title">Mejora continua basada en métricas</div><div class="dir-body">Políticas, estándares y capacitación deben actualizarse con base en lecciones aprendidas y métricas de los procesos de release.</div></div></div>
+      </div>
+    </section>
+
+    <!-- ===== CHECKLIST ===== -->
+    <section class="section" id="checklist">
+      <div class="section-header">
+        <div class="section-icon icon-red">⬡</div>
+        <div>
+          <h2>Checklist por sprint / release</h2>
+          <div class="section-desc">Controles obligatorios a verificar antes de promover código a ambientes superiores. Los ítems con borde rojo bloquean el release.</div>
+        </div>
+      </div>
+
+      <h3 class="sub">// Diseño y planificación</h3>
+      <ul class="checklist">
+        <li><span class="chk chk-critical"></span>Threat modeling documentado para features con datos Confidenciales (SDE-030)</li>
+        <li><span class="chk"></span>HLD / Intentional Architecture actualizado con el cambio (TR01ADS05)</li>
+        <li><span class="chk"></span>Requerimientos de seguridad y privacidad en User Stories (TR01ADS08, SDE-020)</li>
+        <li><span class="chk"></span>APIs nuevas registradas en el registry de APIM (TR01AP08)</li>
+      </ul>
+
+      <h3 class="sub" style="margin-top:1.5rem;">// Desarrollo</h3>
+      <ul class="checklist">
+        <li><span class="chk chk-critical"></span>Cero secrets en código fuente o commits — Key Vault configurado (TR01ADS13, TR01AP26)</li>
+        <li><span class="chk chk-critical"></span>FluentValidation implementado para todos los endpoints de entrada (TR01AP03)</li>
+        <li><span class="chk chk-critical"></span>Decoradores [Authorize(Policy = "...")] en todos los métodos del controlador (TR01AP16)</li>
+        <li><span class="chk"></span>Middleware de Correlation ID registrado primero en el pipeline (TR01AP29)</li>
+        <li><span class="chk"></span>CorrelationIdHandler en todos los HttpClients salientes (TR01AP29)</li>
+        <li><span class="chk"></span>Autenticación OAuth 2.0 / JWT configurada con Entra ID (TR01AP11, TR01AP15)</li>
+        <li><span class="chk"></span>Verificación de ownership del recurso en cada endpoint (TR01AP17)</li>
+        <li><span class="chk"></span>Mensajes de error genéricos — sin exposición de stack traces (TR01AP07)</li>
+        <li><span class="chk"></span>Configuración separada del código con el patrón Options (TR01ADS18)</li>
+        <li><span class="chk"></span>Logging estructurado con Serilog + CorrelationId sin PII (TR01AP29, SDE-090)</li>
+        <li><span class="chk"></span>Consultas parametrizadas / EF Core en todos los accesos a BD (TR01ADS36)</li>
+      </ul>
+
+      <h3 class="sub" style="margin-top:1.5rem;">// Testing (antes de promover)</h3>
+      <ul class="checklist">
+        <li><span class="chk chk-critical"></span>SAST sin hallazgos High/Critical sin resolver — SonarQube (SDE-110, SDE-120)</li>
+        <li><span class="chk chk-critical"></span>SCA sin dependencias con CVSS >= 7 sin resolver (SDE-110)</li>
+        <li><span class="chk"></span>DAST ejecutado contra el ambiente de staging (SDE-110, TR01ADS24)</li>
+        <li><span class="chk"></span>Peer review del código de seguridad completado (TR01ADS11)</li>
+        <li><span class="chk"></span>SBOM generado y publicado como artefacto del build (SDE-060)</li>
+        <li><span class="chk"></span>Sin datos de producción en ambientes de prueba (TR01ADS23)</li>
+        <li><span class="chk"></span>Rate limiting probado y configurado en APIM (TR01AP19)</li>
+      </ul>
+
+      <h3 class="sub" style="margin-top:1.5rem;">// Release a producción</h3>
+      <ul class="checklist">
+        <li><span class="chk chk-critical"></span>Aprobación formal con aceptación de riesgo documentada (SDE-150)</li>
+        <li><span class="chk chk-critical"></span>WAF activo y configurado (TR01AP23, TR01ADS35)</li>
+        <li><span class="chk"></span>Datos ficticios, cuentas de test y logging de debug removidos (TR01ADS19)</li>
+        <li><span class="chk"></span>Monitoreo y alertas configurados en Azure Monitor / App Insights (TR01AP28)</li>
+        <li><span class="chk"></span>Logs integrados con SIEM — Azure Sentinel (TR01AP29, SDE-090)</li>
+        <li><span class="chk"></span>Correlation ID validado en los logs de producción (TR01AP29)</li>
+        <li><span class="chk"></span>Documentación técnica y OpenAPI actualizada (TR01ADS30, TR01AP09)</li>
+        <li><span class="chk"></span>SLAs y ventanas de mantenimiento definidas (TR01ADS33)</li>
+      </ul>
+
+      <div class="callout callout-danger" style="margin-top:1.5rem;">
+        <span class="callout-icon">⚠</span>
+        <span><strong>Ítems con borde rojo bloquean el release.</strong> Las violaciones a TR01AP26 (secrets en código), TR01AP16 (endpoints sin decorador de autorización) y SDE-120 (hallazgos High sin resolver) son motivo de rechazo inmediato del PR.</span>
+      </div>
+    </section>
+
+    <!-- ===== EJEMPLOS .NET ===== -->
+    <section class="section" id="ejemplos">
+      <div class="section-header">
+        <div class="section-icon icon-red">⬡</div>
+        <div>
+          <h2>Ejemplo completo — Program.cs compliant</h2>
+          <div class="section-desc">Configuración de seguridad completa para una API .NET 8 en Azure integrando todos los estándares.</div>
+        </div>
+      </div>
+
+      <div class="example-block">
+        <div class="example-header">
+          <span class="example-label">✓ Program.cs — Configuración de seguridad completa</span>
+          <span class="example-lang">C# / .NET 8 / ASP.NET Core</span>
+        </div>
+<pre><span class="cm">// Program.cs — Cumple TR01AP01,03,04,07,11,15,16,19,26,28,29 + SDE-040,070</span>
+<span class="kw">var</span> builder = WebApplication.<span class="fn">CreateBuilder</span>(args);
+
+<span class="cm">// TR01AP26: Key Vault con Managed Identity — sin credenciales en código</span>
+builder.Configuration.<span class="fn">AddAzureKeyVault</span>(
+    <span class="kw">new</span> <span class="cls">Uri</span>($<span class="str">"https://{builder.Configuration["KvName"]}.vault.azure.net/"</span>),
+    <span class="kw">new</span> <span class="cls">DefaultAzureCredential</span>());
+
+<span class="cm">// TR01AP29: Serilog + Application Insights con CorrelationId</span>
+builder.Host.<span class="fn">UseSerilog</span>((ctx, svc, cfg) => cfg
+    .<span class="fn">ReadFrom</span>.<span class="fn">Configuration</span>(ctx.Configuration)
+    .<span class="fn">ReadFrom</span>.<span class="fn">Services</span>(svc)
+    .<span class="fn">Enrich</span>.<span class="fn">FromLogContext</span>()
+    .<span class="fn">Enrich</span>.<span class="fn">WithProperty</span>(<span class="str">"Service"</span>, <span class="str">"OrdersApi"</span>)
+    .<span class="fn">WriteTo</span>.<span class="fn">ApplicationInsights</span>(
+        svc.<span class="fn">GetRequiredService</span>&lt;<span class="cls">TelemetryConfiguration</span>&gt;(),
+        <span class="cls">TelemetryConverter</span>.Traces));
+
+<span class="cm">// TR01AP11/15: Autenticación OAuth 2.0 / JWT con Entra ID</span>
+builder.Services
+    .<span class="fn">AddAuthentication</span>(<span class="cls">JwtBearerDefaults</span>.AuthenticationScheme)
+    .<span class="fn">AddMicrosoftIdentityWebApi</span>(builder.Configuration.<span class="fn">GetSection</span>(<span class="str">"AzureAd"</span>));
+
+<span class="cm">// TR01AP16: Políticas de autorización basadas en claims del JWT</span>
+builder.Services.<span class="fn">AddAuthorization</span>(opts => {
+    opts.<span class="fn">AddPolicy</span>(<span class="str">"Orders.Read"</span>,  p => p.<span class="fn">AddRequirements</span>(<span class="kw">new</span> <span class="cls">ScopeRequirement</span>(<span class="str">"Orders.Read"</span>)));
+    opts.<span class="fn">AddPolicy</span>(<span class="str">"Orders.Write"</span>, p => p.<span class="fn">AddRequirements</span>(<span class="kw">new</span> <span class="cls">ScopeRequirement</span>(<span class="str">"Orders.Write"</span>)));
+});
+builder.Services.<span class="fn">AddSingleton</span>&lt;<span class="cls">IAuthorizationHandler</span>, <span class="cls">ScopeHandler</span>&gt;();
+
+<span class="cm">// TR01AP03: FluentValidation automática</span>
+builder.Services
+    .<span class="fn">AddFluentValidationAutoValidation</span>()
+    .<span class="fn">AddValidatorsFromAssemblyContaining</span>&lt;<span class="cls">CreateOrderValidator</span>&gt;();
+
+<span class="cm">// TR01AP07: ProblemDetails sin stack traces</span>
+builder.Services.<span class="fn">AddProblemDetails</span>(opts =>
+    opts.CustomizeProblemDetails = ctx => {
+        ctx.ProblemDetails.Extensions[<span class="str">"traceId"</span>] = ctx.HttpContext.TraceIdentifier;
+        ctx.ProblemDetails.Extensions[<span class="str">"correlationId"</span>] =
+            ctx.HttpContext.Items[<span class="str">"X-Correlation-ID"</span>];
+        ctx.ProblemDetails.Extensions.<span class="fn">Remove</span>(<span class="str">"exception"</span>);
+    });
+
+builder.Services.<span class="fn">AddHttpContextAccessor</span>();
+builder.Services.<span class="fn">AddTransient</span>&lt;<span class="cls">CorrelationIdHandler</span>&gt;();
+
+<span class="kw">var</span> app = builder.<span class="fn">Build</span>();
+
+<span class="cm">// TR01AP04: Solo HTTPS — APIM rechaza HTTP antes de llegar aquí</span>
+app.<span class="fn">UseHsts</span>();
+
+<span class="cm">// Correlation ID — primero en el pipeline (propaga a todos los logs)</span>
+app.<span class="fn">UseMiddleware</span>&lt;<span class="cls">CorrelationIdMiddleware</span>&gt;();
+
+<span class="cm">// Security headers</span>
+app.<span class="fn">Use</span>(<span class="kw">async</span> (ctx, next) => {
+    ctx.Response.Headers.<span class="fn">Append</span>(<span class="str">"X-Content-Type-Options"</span>,  <span class="str">"nosniff"</span>);
+    ctx.Response.Headers.<span class="fn">Append</span>(<span class="str">"X-Frame-Options"</span>,         <span class="str">"DENY"</span>);
+    ctx.Response.Headers.<span class="fn">Append</span>(<span class="str">"Referrer-Policy"</span>,         <span class="str">"strict-origin"</span>);
+    <span class="kw">await</span> <span class="fn">next</span>();
+});
+
+app.<span class="fn">UseExceptionHandler</span>(); <span class="cm">// TR01AP07: usa ProblemDetails configurado arriba</span>
+app.<span class="fn">UseAuthentication</span>();
+app.<span class="fn">UseAuthorization</span>();
+app.<span class="fn">MapControllers</span>();
+app.<span class="fn">Run</span>();</pre>
+      </div>
+
+      <!-- Tabla de herramientas -->
+      <h3 class="sub" style="margin-top:2rem;">// Herramientas recomendadas en el stack .NET / Azure</h3>
+      <table class="req-table">
+        <thead>
+          <tr><th>Directiva</th><th>Requerimiento</th><th>Herramienta Azure / .NET</th><th>Nivel</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>TR01AP01</td><td>API Gateway</td><td>Azure API Management (APIM)</td><td><span class="badge badge-must">MUST</span></td></tr>
+          <tr><td>TR01AP03</td><td>Validación de entradas</td><td>FluentValidation.AspNetCore</td><td><span class="badge badge-must">MUST</span></td></tr>
+          <tr><td>TR01AP11</td><td>OAuth 2.0 / OIDC</td><td>Microsoft Entra ID + Microsoft.Identity.Web</td><td><span class="badge badge-must">MUST</span></td></tr>
+          <tr><td>TR01AP15/16</td><td>JWT + Autorización por claim</td><td>IAuthorizationRequirement + ScopeHandler</td><td><span class="badge badge-must">MUST</span></td></tr>
+          <tr><td>TR01AP19</td><td>Rate limiting</td><td>APIM Policies / ASP.NET Core Rate Limiting</td><td><span class="badge badge-must">MUST</span></td></tr>
+          <tr><td>TR01AP23</td><td>WAF</td><td>Azure Front Door WAF / App Gateway WAF</td><td><span class="badge badge-must">MUST</span></td></tr>
+          <tr><td>TR01AP26</td><td>Gestión de secretos</td><td>Azure Key Vault + DefaultAzureCredential</td><td><span class="badge badge-must">MUST</span></td></tr>
+          <tr><td>TR01AP28/29</td><td>Logs + Correlation ID</td><td>Serilog + Application Insights + Sentinel</td><td><span class="badge badge-must">MUST</span></td></tr>
+          <tr><td>SDE-060</td><td>SBOM</td><td>CycloneDX for .NET</td><td><span class="badge badge-must">MUST</span></td></tr>
+          <tr><td>SDE-110</td><td>SAST</td><td>SonarQube / GitHub Advanced Security</td><td><span class="badge badge-must">MUST</span></td></tr>
+          <tr><td>SDE-110</td><td>DAST</td><td>OWASP ZAP / Azure DevOps DAST Task</td><td><span class="badge badge-must">MUST</span></td></tr>
+          <tr><td>TR01ADS36</td><td>DB Security</td><td>Azure SQL + Managed Identity + TDE</td><td><span class="badge badge-must">MUST</span></td></tr>
+          <tr><td>TR01AP28</td><td>APM</td><td>Azure Application Insights</td><td><span class="badge badge-should">SHOULD</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <strong>Bupa</strong> · Guía de Desarrollo de Software
+  &nbsp;·&nbsp; <strong>TR01AP v1.2</strong> · <strong>TR01ADS v1.0</strong> · <strong>SDE v1.0</strong>
+  &nbsp;·&nbsp; Stack: .NET 8 · Azure · SQL Server
+</footer>
+
+<script>
+  const navTabs = document.querySelectorAll('.nav-tab');
+  const sidebarLinks = document.querySelectorAll('.sidebar-link');
+  const sections = ['apis','sdlc','secure-dev','checklist','ejemplos'];
+
+  function updateActive() {
+    const y = window.scrollY + 100;
+    let cur = sections[0];
+    for (const id of sections) {
+      const el = document.getElementById(id);
+      if (el && el.offsetTop <= y) cur = id;
+    }
+    navTabs.forEach(t => t.classList.toggle('active', t.getAttribute('href')?.slice(1) === cur));
+
+    let curLink = null;
+    sidebarLinks.forEach(l => {
+      const id = l.getAttribute('href')?.slice(1);
+      if (!id) return;
+      const el = document.getElementById(id);
+      if (el && el.offsetTop <= y) curLink = l;
+    });
+    sidebarLinks.forEach(l => l.classList.remove('active'));
+    if (curLink) curLink.classList.add('active');
+  }
+
+  window.addEventListener('scroll', updateActive, { passive: true });
+</script>
+</body>
+</html>
